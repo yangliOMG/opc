@@ -140,7 +140,7 @@ export const cases = [
     category: '知识科普视频',
     audience: '知识科普博主 教师',
     desc: '以动画演示太阳直射点在南北回归线之间的周年移动，讲清回归线的形成与四季变化，适合科普博主制作地理知识内容。',
-    src: '/case/solar-turnback-share.mp4'
+    src: `${import.meta.env.BASE_URL}case/ring-ad.mp4`
   },
   {
     id: 'fraction',
@@ -149,7 +149,7 @@ export const cases = [
     category: '交互式教学网页',
     audience: '教师',
     desc: '面向六年级数学的分数除法交互网页，通过可操作的图示拆解算理，教师可用于课堂演示，也适合学生课后自主练习。',
-    src: '/case/fraction-division-offline.html'
+    src: `${import.meta.env.BASE_URL}/case/fraction-division-offline.html`
   },
   {
     id: 'ring-poster',
@@ -158,7 +158,7 @@ export const cases = [
     category: '宣传海报',
     audience: '广告商户',
     desc: '围绕情侣对戒打造的情感化视觉海报，突出材质质感与佩戴氛围，适用于门店陈列、社媒推广与活动主视觉。',
-    src: '/case/ring-poster.png'
+    src: `${import.meta.env.BASE_URL}/case/ring-poster.png`
   },
   {
     id: 'ring-ad',
@@ -167,7 +167,7 @@ export const cases = [
     category: '广告视频',
     audience: '广告商户',
     desc: '情侣对戒品牌广告视频，呈现产品细节与佩戴场景，可用于线上投放、门店循环播放及社交媒体传播。',
-    src: '/case/ring-ad.mp4'
+    src: `${import.meta.env.BASE_URL}/case/ring-ad.mp4`
   }
 ]
 
