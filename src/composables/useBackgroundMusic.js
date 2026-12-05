@@ -1,6 +1,6 @@
 import { onMounted, ref } from 'vue'
 
-const SOURCE = '/audio/BGM.mp3'
+const SOURCE = `${import.meta.env.BASE_URL}audio/BGM.mp3`
 const VOLUME = 0.45
 
 const isPlaying = ref(false)
