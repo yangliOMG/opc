@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPC 科技 — AIGC 生成引擎（Dark Futurism）</title>
+<meta name="description" content="OPC 科技：图文、音频、视频、代码四条 AIGC 生产线，从宣传海报到系统开发，把想象力编译成作品。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   OPC 科技 · AIGC 门户 — v2 暗色版 Design Tokens
+   风格：深空实验室 / Dark Futurism
+   ============================================================ */
+:root {
+  /* 色彩 */
+  --bg: #07080D;               /* 深空近黑 */
+  --bg-soft: #0B0D15;
+  --surface: rgba(255, 255, 255, .032);
+  --surface-2: rgba(255, 255, 255, .055);
+  --line: rgba(255, 255, 255, .10);
+  --line-soft: rgba(255, 255, 255, .06);
+  --text: #ECEFF8;
+  --text-60: rgba(236, 239, 248, .62);
+  --text-38: rgba(236, 239, 248, .38);
+
+  /* 极光渐变 */
+  --cyan: #4DE8FF;
+  --violet: #8B5CFF;
+  --magenta: #FF4DD8;
+  --aurora: linear-gradient(120deg, var(--cyan), var(--violet) 52%, var(--magenta));
+  --aurora-soft: linear-gradient(120deg, rgba(77,232,255,.16), rgba(139,92,255,.16) 52%, rgba(255,77,216,.16));
+
+  /* 发光 */
+  --glow-cyan: 0 0 26px rgba(77, 232, 255, .35);
+  --glow-card: 0 0 34px rgba(77, 232, 255, .14), 0 18px 40px rgba(0, 0, 0, .45);
+
+  /* 字体 */
+  --font-display: 'Unbounded', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Space Grotesk', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+
+  /* 字号 */
+  --fs-hero: clamp(2.625rem, 6vw, 4.875rem);
+  --fs-h2: clamp(1.75rem, 3.4vw, 2.75rem);
+  --fs-h3: clamp(1.0625rem, 1.6vw, 1.3125rem);
+
+  /* 间距 */
+  --space-2: 1rem; --space-3: 1.5rem; --space-4: 2rem; --space-5: 3rem; --space-6: 4rem;
+  --section-gap: clamp(4rem, 9vw, 7.5rem);
+
+  /* 动效 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 200ms var(--ease-out);
+  --t-normal: 340ms var(--ease-out);
+}
+
+/* ============ 基础 ============ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  line-height: 1.75;
+  color: var(--text);
+  background:
+    radial-gradient(rgba(255, 255, 255, .045) 1px, transparent 1.5px) 0 0 / 30px 30px,
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+::selection { background: var(--violet); color: #fff; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+.skip-link { position: absolute; left: -9999px; top: 0; background: var(--cyan); color: #05060A; padding: 0.6rem 1rem; z-index: 200; font-weight: 700; }
+.skip-link:focus { left: 0; }
+
+.container { width: 100%; max-width: 1220px; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+
+/* 渐变文字工具 */
+.grad-text {
+  background: var(--aurora);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ============ 通用元件 ============ */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 0.65rem;
+  font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text-60);
+}
+.eyebrow::before {
+  content: ""; inline-size: 1.9rem; block-size: 1.5px;
+  background: var(--aurora); box-shadow: var(--glow-cyan);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+  font-family: var(--font-body); font-size: 0.9375rem; font-weight: 700;
+  padding: 0.85rem 1.7rem; border: none; cursor: pointer;
+  transition: transform var(--t-fast), box-shadow var(--t-fast), filter var(--t-fast);
+}
+.btn--primary {
+  background: var(--aurora); color: #05060A;
+  box-shadow: 0 0 0 rgba(77, 232, 255, 0);
+}
+.btn--primary:hover { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 0 30px rgba(139, 92, 255, .45); }
+.btn--ghost {
+  background: transparent; color: var(--text);
+  border: 1px solid rgba(255, 255, 255, .28);
+}
+.btn--ghost:hover { border-color: var(--cyan); box-shadow: var(--glow-cyan); transform: translateY(-2px); }
+.btn--dark { background: #05060A; color: var(--text); }
+.btn--dark:hover { transform: translateY(-2px); box-shadow: 0 0 26px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255,255,255,.12); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.02em;
+  border: 1px solid var(--line); padding: 0.22rem 0.7rem;
+  color: var(--text-60); background: var(--surface); border-radius: 99px;
+}
+
+/* 分区标题 */
+.sec-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end;
+  gap: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-3);
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  position: relative;
+}
+.sec-head::before {
+  content: ""; position: absolute; top: -1px; left: 0;
+  inline-size: 72px; block-size: 1px; background: var(--aurora);
+  box-shadow: var(--glow-cyan);
+}
+.sec-head__no {
+  font-family: var(--font-display); font-size: 0.75rem; font-weight: 500;
+  color: var(--cyan); letter-spacing: 0.14em;
+  margin-right: auto; align-self: center;
+  text-shadow: 0 0 14px rgba(77, 232, 255, .5);
+}
+.sec-head__title { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 700; line-height: 1.2; }
+.sec-head__note { font-size: 0.875rem; color: var(--text-60); max-width: 34ch; padding-bottom: 0.35rem; }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ============ 顶部导航（玻璃） ============ */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(7, 8, 13, .72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.topbar__inner { display: flex; align-items: center; gap: var(--space-4); block-size: 4.25rem; }
+.brand { display: flex; align-items: baseline; gap: 0.6rem; }
+.brand__mark {
+  font-family: var(--font-display);
+  font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em;
+  filter: drop-shadow(0 0 12px rgba(77, 232, 255, .45));
+}
+.brand__tag {
+  font-size: 0.625rem; font-weight: 500; letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--text-38);
+  border-left: 1px solid var(--line); padding-left: 0.6rem;
+}
+.nav { margin-left: auto; }
+.nav__list { display: flex; gap: clamp(1rem, 2.5vw, 2.25rem); }
+.nav__link { font-size: 0.9375rem; font-weight: 500; position: relative; padding-block: 0.3rem; color: var(--text-60); transition: color var(--t-fast); }
+.nav__link::after {
+  content: ""; position: absolute; left: 0; bottom: 0;
+  inline-size: 100%; block-size: 2px; background: var(--aurora);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform var(--t-fast);
+}
+.nav__link:hover { color: var(--text); }
+.nav__link:hover::after { transform: scaleX(1); }
+.topbar .btn { padding: 0.6rem 1.3rem; font-size: 0.875rem; }
+.nav-toggle {
+  display: none; margin-left: auto;
+  background: none; border: 1px solid var(--line);
+  inline-size: 2.75rem; block-size: 2.4rem; cursor: pointer; position: relative;
+}
+.nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
+  position: absolute; left: 50%; inline-size: 1.1rem; block-size: 2px;
+  background: var(--text); content: ""; transform: translateX(-50%);
+  transition: transform var(--t-fast), opacity var(--t-fast);
+}
+.nav-toggle span { top: 50%; }
+.nav-toggle span::before { top: -6px; }
+.nav-toggle span::after { top: 6px; }
+.nav-toggle[aria-expanded="true"] span { background: transparent; }
+.nav-toggle[aria-expanded="true"] span::before { transform: translate(-50%, 6px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span::after { transform: translate(-50%, -6px) rotate(-45deg); }
+
+/* ============ Hero ============ */
+.hero { position: relative; padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(3rem, 6vw, 5rem); overflow: hidden; }
+.hero::before, .hero::after {
+  content: ""; position: absolute; z-index: -1;
+  inline-size: 46vw; block-size: 46vw; border-radius: 50%;
+  filter: blur(110px); opacity: .16; pointer-events: none;
+}
+.hero::before { top: -18vw; right: -12vw; background: radial-gradient(circle, var(--violet), transparent 65%); }
+.hero::after { bottom: -22vw; left: -14vw; background: radial-gradient(circle, var(--cyan), transparent 65%); opacity: .1; }
+
+.hero__grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(2.5rem, 6vw, 4.5rem); align-items: center; }
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero); font-weight: 700;
+  line-height: 1.14; letter-spacing: 0;
+  margin-block: var(--space-3) var(--space-3);
+}
+.hero h1 .grad-text { filter: drop-shadow(0 0 24px rgba(139, 92, 255, .55)); }
+.hero__desc { color: var(--text-60); max-width: 44ch; margin-bottom: var(--space-4); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
+.hero__stats { display: grid; grid-template-columns: repeat(4, auto); gap: clamp(1.25rem, 3vw, 2.75rem); border-top: 1px solid var(--line-soft); padding-top: var(--space-3); }
+.stat__no { font-family: var(--font-display); font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 700; letter-spacing: -0.01em; }
+.stat__no i { font-style: normal; font-size: 0.6em; color: var(--cyan); margin-left: 0.15em; }
+.stat__label { font-size: 0.75rem; color: var(--text-38); letter-spacing: 0.06em; }
+
+/* —— 轨道核心视觉 —— */
+.core-stage { position: relative; aspect-ratio: 1 / 1; max-inline-size: 480px; margin-inline: auto; }
+.core-stage .shape { position: absolute; z-index: -1; opacity: .2; pointer-events: none; animation: floaty 9s ease-in-out infinite; }
+.core-stage .shape--tri { top: 2%; right: 6%; animation-delay: -2s; }
+.core-stage .shape--hex { bottom: 4%; left: -2%; animation-delay: -5s; }
+
+.orbit { position: absolute; border: 1px dashed rgba(255, 255, 255, .14); border-radius: 50%; animation: spin var(--d) linear infinite; }
+.orbit--outer { inset: 0; --d: 46s; }
+.orbit--mid { inset: 13%; --d: 30s; animation-direction: reverse; border-style: solid; border-color: rgba(255, 255, 255, .09); }
+.orbit--inner { inset: 27%; --d: 22s; border-color: rgba(77, 232, 255, .22); }
+
+.orbit-node { position: absolute; inset: 0; animation: spin var(--d) linear infinite; animation-delay: var(--ad); pointer-events: none; }
+.orbit-node__chip {
+  position: absolute; top: 0; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: spin var(--d) linear infinite reverse; animation-delay: var(--ad);
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.45rem 0.95rem; border-radius: 99px;
+  background: rgba(11, 13, 21, .88);
+  border: 1px solid rgba(77, 232, 255, .32);
+  font-size: 0.8125rem; font-weight: 500;
+  box-shadow: 0 0 18px rgba(77, 232, 255, .18);
+  white-space: nowrap;
+}
+.orbit-node__chip svg { color: var(--cyan); }
+.orbit--outer ~ .orbit-node--outer { --d: 46s; }
+.orbit-node--outer { --d: 46s; }
+.orbit-node--mid { --d: 30s; animation-direction: reverse; }
+.orbit-node--mid .orbit-node__chip { animation-direction: normal; border-color: rgba(139, 92, 255, .38); box-shadow: 0 0 18px rgba(139, 92, 255, .2); }
+.orbit-node--mid .orbit-node__chip svg { color: var(--violet); }
+
+.core {
+  position: absolute; inset: 36%; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, rgba(77, 232, 255, .95), rgba(139, 92, 255, .9) 55%, rgba(255, 77, 216, .85));
+  display: grid; place-items: center;
+  animation: corePulse 4.5s ease-in-out infinite;
+  box-shadow: 0 0 60px rgba(139, 92, 255, .5), 0 0 120px rgba(77, 232, 255, .25);
+}
+.core__word {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1rem, 2.4vw, 1.5rem); color: #05060A;
+  letter-spacing: 0.02em;
+}
+
+/* —— 终端条 —— */
+.terminal {
+  margin-top: var(--space-3);
+  background: rgba(11, 13, 21, .85);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.9rem 1.15rem;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .5);
+}
+.terminal__line { display: flex; gap: 0.6rem; align-items: baseline; font-size: 0.875rem; }
+.terminal__prompt { color: var(--cyan); font-weight: 700; }
+.terminal__text { color: var(--text-60); }
+.terminal__caret {
+  display: inline-block; inline-size: 0.5em; block-size: 1em;
+  background: var(--cyan); vertical-align: text-bottom;
+  animation: blink 1s steps(1) infinite; flex: none; align-self: center;
+}
+.terminal__states { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+.state-pill {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font-size: 0.75rem; color: var(--text-60);
+  border: 1px solid var(--line-soft); border-radius: 99px;
+  padding: 0.2rem 0.7rem; background: var(--surface);
+  opacity: 0; transform: translateY(6px);
+  transition: opacity .4s var(--ease-out), transform .4s var(--ease-out);
+}
+.state-pill.show { opacity: 1; transform: none; }
+.state-pill__dot { inline-size: 0.42rem; block-size: 0.42rem; border-radius: 50%; }
+.state-pill__dot--run { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); animation: pulse 1.2s ease-in-out infinite; }
+.state-pill__dot--done { background: #3EE08C; box-shadow: 0 0 8px rgba(62, 224, 140, .8); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes pulse { 50% { opacity: .35; } }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(4deg); } }
+@keyframes corePulse { 0%, 100% { box-shadow: 0 0 60px rgba(139, 92, 255, .5), 0 0 120px rgba(77, 232, 255, .25); } 50% { box-shadow: 0 0 80px rgba(139, 92, 255, .7), 0 0 160px rgba(77, 232, 255, .4); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ============ 跑马灯 ============ */
+.marquee {
+  border-block: 1px solid var(--line);
+  background: rgba(255, 255, 255, .018);
+  overflow: hidden; position: relative;
+}
+.marquee::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--bg) 0%, transparent 12%, transparent 88%, var(--bg) 100%);
+  z-index: 1; pointer-events: none;
+}
+.marquee__track { display: flex; inline-size: max-content; animation: marquee 30s linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__group { display: flex; align-items: center; flex: none; padding-block: 0.9rem; }
+.marquee__item {
+  font-family: var(--font-display);
+  font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.1em;
+  padding-inline: 1.5rem; white-space: nowrap;
+  color: var(--text-60);
+}
+.marquee__star { color: var(--cyan); font-size: 0.85rem; text-shadow: 0 0 10px rgba(77, 232, 255, .8); }
+
+/* ============ 01 能力矩阵 ============ */
+.section { padding-block: var(--section-gap); position: relative; }
+.caps { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+.cap {
+  padding: clamp(1.5rem, 2.6vw, 2.1rem);
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  position: relative; overflow: hidden;
+  transition: transform var(--t-normal), border-color var(--t-normal), box-shadow var(--t-normal), background var(--t-normal);
+}
+.cap::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(420px at var(--mx, 50%) var(--my, 0%), rgba(77, 232, 255, .07), transparent 70%);
+  opacity: 0; transition: opacity var(--t-normal); pointer-events: none;
+}
+.cap:hover { transform: translateY(-5px); border-color: rgba(77, 232, 255, .38); box-shadow: var(--glow-card); background: var(--surface-2); }
+.cap:hover::before { opacity: 1; }
+.cap__no {
+  position: absolute; top: 1.2rem; right: 1.35rem;
+  font-family: var(--font-display); font-size: 0.6875rem; font-weight: 500;
+  color: var(--text-38); letter-spacing: 0.12em;
+}
+.cap__icon {
+  inline-size: 3.1rem; block-size: 3.1rem;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  background: var(--aurora-soft);
+  border: 1px solid rgba(77, 232, 255, .25);
+  margin-bottom: var(--space-3);
+  color: var(--cyan);
+  transition: box-shadow var(--t-normal), transform var(--t-normal);
+}
+.cap:hover .cap__icon { box-shadow: var(--glow-cyan); transform: scale(1.06); }
+.cap h3 { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; margin-bottom: 0.55rem; }
+.cap p { font-size: 0.875rem; color: var(--text-60); margin-bottom: var(--space-2); }
+.cap__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+/* ============ 02 产品服务 ============ */
+.products { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-3); }
+.product {
+  grid-column: span 2;
+  border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--line);
+  padding: clamp(1.5rem, 2.4vw, 2rem);
+  display: flex; flex-direction: column; gap: 0.9rem;
+  transition: transform var(--t-normal), border-color var(--t-normal), box-shadow var(--t-normal);
+}
+.product:hover { transform: translateY(-5px); border-color: rgba(139, 92, 255, .45); box-shadow: 0 0 34px rgba(139, 92, 255, .16), 0 18px 40px rgba(0, 0, 0, .45); }
+.product--wide { grid-column: span 3; background: var(--aurora); border: none; color: #07080D; }
+.product--wide:hover { box-shadow: 0 0 46px rgba(139, 92, 255, .4); }
+.product__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.product__icon {
+  inline-size: 2.9rem; block-size: 2.9rem; flex: none;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  border: 1px solid rgba(77, 232, 255, .3);
+  background: var(--surface); color: var(--cyan);
+}
+.product--wide .product__icon { border-color: rgba(7, 8, 13, .35); background: rgba(7, 8, 13, .12); color: #07080D; }
+.product__price { text-align: right; }
+.product__price b { display: block; font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; }
+.product__price span { font-size: 0.6875rem; color: var(--text-38); letter-spacing: 0.06em; }
+.product--wide .product__price span { color: rgba(7, 8, 13, .6); }
+.product h3 { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; }
+.product > p { font-size: 0.875rem; color: var(--text-60); flex-grow: 1; }
+.product--wide > p { color: rgba(7, 8, 13, .72); }
+.product__list { display: grid; gap: 0.45rem; font-size: 0.8125rem; }
+.product__list li { display: flex; gap: 0.55rem; align-items: baseline; color: var(--text-60); }
+.product--wide .product__list li { color: rgba(7, 8, 13, .72); }
+.product__list li::before { content: "▸"; color: var(--cyan); flex: none; }
+.product--wide .product__list li::before { color: #07080D; }
+
+/* ============ 03 工作流 ============ */
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+.step {
+  position: relative;
+  border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--line);
+  padding: clamp(1.4rem, 2.2vw, 1.9rem);
+  overflow: hidden;
+  transition: border-color var(--t-normal), box-shadow var(--t-normal);
+}
+.step:hover { border-color: rgba(255, 77, 216, .4); box-shadow: 0 0 30px rgba(255, 77, 216, .12); }
+.step__no {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 2.9rem); font-weight: 700;
+  line-height: 1;
+  filter: drop-shadow(0 0 16px rgba(77, 232, 255, .45));
+}
+.step h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 500; margin-block: 1rem 0.5rem; }
+.step h3 small {
+  font-family: var(--font-body);
+  font-size: 0.6875rem; font-weight: 500; color: var(--cyan);
+  letter-spacing: 0.1em; text-transform: uppercase; margin-left: 0.5rem;
+}
+.step p { font-size: 0.875rem; color: var(--text-60); }
+
+/* ============ 04 信任 ============ */
+.trust__lead {
+  font-size: clamp(1.2rem, 2.3vw, 1.7rem); font-weight: 500;
+  line-height: 1.65; max-width: 34ch; margin-bottom: var(--space-5);
+}
+.trust__lead mark { background: none; color: var(--cyan); padding: 0 0.2em; font-weight: 700; text-shadow: 0 0 18px rgba(77, 232, 255, .6); }
+.clients { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.75rem; }
+.client {
+  padding: 1.4rem 1rem; text-align: center;
+  border-radius: 14px;
+  font-family: var(--font-display); font-weight: 500; font-size: 0.875rem; letter-spacing: 0.04em;
+  color: var(--text-60); background: var(--surface);
+  border: 1px solid var(--line-soft);
+  transition: color var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.client:hover { color: var(--text); border-color: rgba(77, 232, 255, .4); box-shadow: var(--glow-cyan); }
+.client small { display: block; font-family: var(--font-body); font-size: 0.5625rem; font-weight: 500; letter-spacing: 0.22em; color: var(--text-38); margin-top: 0.3rem; }
+
+/* ============ CTA ============ */
+.cta { position: relative; overflow: hidden; }
+.cta::before, .cta::after {
+  content: ""; position: absolute; border-radius: 50%;
+  inline-size: 40vw; block-size: 40vw; filter: blur(100px); opacity: .2; pointer-events: none;
+}
+.cta::before { top: -16vw; left: -10vw; background: radial-gradient(circle, var(--cyan), transparent 65%); }
+.cta::after { bottom: -18vw; right: -10vw; background: radial-gradient(circle, var(--magenta), transparent 65%); }
+.cta__panel {
+  position: relative;
+  border-radius: 24px;
+  padding: clamp(3rem, 7vw, 5.5rem) clamp(1.75rem, 5vw, 4rem);
+  background: var(--aurora);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4);
+  box-shadow: 0 0 70px rgba(139, 92, 255, .3);
+}
+.cta__panel::before {
+  content: ""; position: absolute; inset: 0; border-radius: 24px;
+  background-image:
+    radial-gradient(rgba(7, 8, 13, .16) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+.cta h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 3.8vw, 2.875rem); font-weight: 700;
+  line-height: 1.22; color: #07080D; max-width: 24ch;
+}
+.cta__actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: var(--space-2); position: relative; }
+.cta__contact { display: flex; gap: 2rem; margin-top: 0.5rem; font-size: 0.875rem; color: rgba(7, 8, 13, .68); font-weight: 500; }
+
+/* ============ 页脚 ============ */
+.footer { border-top: 1px solid var(--line-soft); background: var(--bg-soft); }
+.footer__grid {
+  display: grid; grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: var(--space-4); padding-block: var(--space-6) var(--space-4);
+}
+.footer__brand p { color: var(--text-38); font-size: 0.875rem; max-width: 30ch; margin-top: 0.75rem; }
+.footer__wordmark {
+  font-family: var(--font-display); font-size: 2.25rem; font-weight: 700; line-height: 1;
+  filter: drop-shadow(0 0 14px rgba(77, 232, 255, .4));
+}
+.footer h4 {
+  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--text-38); margin-bottom: 1rem;
+}
+.footer__links { display: grid; gap: 0.6rem; font-size: 0.875rem; }
+.footer__links a { color: var(--text-60); transition: color var(--t-fast), text-shadow var(--t-fast); }
+.footer__links a:hover { color: var(--cyan); text-shadow: 0 0 12px rgba(77, 232, 255, .5); }
+.footer__bottom {
+  border-top: 1px solid var(--line-soft); padding-block: 1.25rem;
+  display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;
+  font-size: 0.75rem; color: var(--text-38);
+}
+
+/* ============ 响应式 ============ */
+@media (max-width: 1024px) {
+  .caps { grid-template-columns: repeat(2, 1fr); }
+  .products { grid-template-columns: repeat(2, 1fr); }
+  .product, .product--wide { grid-column: span 1; }
+  .flow { grid-template-columns: repeat(2, 1fr); }
+  .clients { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 860px) {
+  .nav, .topbar .btn { display: none; }
+  .nav-toggle { display: block; }
+  .nav {
+    display: block; position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(7, 8, 13, .96);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    padding: 1rem clamp(1.25rem, 4vw, 2.5rem) 1.5rem;
+  }
+  .nav__list { flex-direction: column; gap: 0; }
+  .nav__link { display: block; padding-block: 0.85rem; border-bottom: 1px solid var(--line-soft); font-size: 1rem; color: var(--text); }
+  .nav__link::after { display: none; }
+  .hero__grid { grid-template-columns: 1fr; }
+  .hero__stats { grid-template-columns: repeat(2, 1fr); }
+  .core-stage { max-inline-size: 380px; }
+  .cta__actions { margin-left: 0; }
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .caps { grid-template-columns: 1fr; }
+  .products { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr; }
+  .clients { grid-template-columns: repeat(2, 1fr); }
+  .footer__grid { grid-template-columns: 1fr; }
+  .orbit-node__chip { padding: 0.35rem 0.7rem; font-size: 0.75rem; }
+}
+
+/* ============ 动效偏好 ============ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+  .state-pill { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<!-- ================= 顶部导航 ================= -->
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="#" aria-label="OPC 科技 首页">
+      <span class="brand__mark grad-text">OPC</span>
+      <span class="brand__tag">AIGC Engine</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#capabilities">能力矩阵</a></li>
+        <li><a class="nav__link" href="#products">产品服务</a></li>
+        <li><a class="nav__link" href="#workflow">生成流程</a></li>
+        <li><a class="nav__link" href="#about">关于我们</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary" href="#contact">启动生成</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="打开菜单">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= Hero ================= -->
+<section class="hero">
+  <div class="container hero__grid">
+    <div>
+      <p class="eyebrow">OPC 科技 · AIGC 生成引擎</p>
+      <h1>创意的未来，<br>正在被<span class="grad-text">生成</span>。</h1>
+      <p class="hero__desc">
+        图文、音频、视频、代码 —— 四条生成管线并行运转。
+        从一张宣传海报到一整套系统，OPC 把想象力编译成作品。
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#products">浏览产品服务</a>
+        <a class="btn btn--ghost" href="#workflow">查看生成流程</a>
+      </div>
+      <div class="hero__stats">
+        <div class="stat">
+          <div class="stat__no">4<i>条</i></div>
+          <div class="stat__label">生成管线</div>
+        </div>
+        <div class="stat">
+          <div class="stat__no">5<i>大</i></div>
+          <div class="stat__label">核心产品线</div>
+        </div>
+        <div class="stat">
+          <div class="stat__no">48<i>h</i></div>
+          <div class="stat__label">平均交付周期</div>
+        </div>
+        <div class="stat">
+          <div class="stat__no">1200<i>+</i></div>
+          <div class="stat__label">服务品牌</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 轨道核心视觉 -->
+    <div>
+      <div class="core-stage" role="img" aria-label="OPC 生成引擎核心：图文、音频、视频、代码四大能力围绕核心运转">
+        <svg class="shape shape--tri" width="70" height="70" viewBox="0 0 70 70" fill="none" aria-hidden="true">
+          <path d="M35 6 64 56H6z" stroke="#4DE8FF" stroke-width="1.2"/>
+          <path d="M35 22 49 48H21z" stroke="#8B5CFF" stroke-width="1"/>
+        </svg>
+        <svg class="shape shape--hex" width="80" height="88" viewBox="0 0 80 88" fill="none" aria-hidden="true">
+          <path d="M40 2 76 22v44L40 86 4 66V22z" stroke="#8B5CFF" stroke-width="1.2"/>
+          <path d="M40 16 63 29v26L40 68 17 55V29z" stroke="#4DE8FF" stroke-width="1"/>
+        </svg>
+
+        <div class="orbit orbit--outer" aria-hidden="true"></div>
+        <div class="orbit orbit--mid" aria-hidden="true"></div>
+        <div class="orbit orbit--inner" aria-hidden="true"></div>
+
+        <div class="orbit-node orbit-node--outer" style="--ad: 0s" aria-hidden="true">
+          <span class="orbit-node__chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+            图文
+          </span>
+        </div>
+        <div class="orbit-node orbit-node--outer" style="--ad: -23s" aria-hidden="true">
+          <span class="orbit-node__chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2M8 12h2M13 12h2M18 12h2"/><path d="M5 8v8M10 5v14M15 9v6M20 7v10"/></svg>
+            音频
+          </span>
+        </div>
+        <div class="orbit-node orbit-node--mid" style="--ad: -7.5s" aria-hidden="true">
+          <span class="orbit-node__chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="m10 9 5 3-5 3z"/></svg>
+            视频
+          </span>
+        </div>
+        <div class="orbit-node orbit-node--mid" style="--ad: -22.5s" aria-hidden="true">
+          <span class="orbit-node__chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+            代码
+          </span>
+        </div>
+
+        <div class="core" aria-hidden="true"><span class="core__word">OPC</span></div>
+      </div>
+
+      <!-- 终端条 -->
+      <div class="terminal" aria-label="生成指令演示">
+        <div class="terminal__line">
+          <span class="terminal__prompt">$</span>
+          <span class="terminal__text" id="typed"></span>
+          <span class="terminal__caret" aria-hidden="true"></span>
+        </div>
+        <div class="terminal__states" id="states"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 跑马灯 ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <div class="marquee__group">
+      <span class="marquee__item">宣传海报</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">广告歌</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">广告视频</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">网站定制</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">系统开发</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">品牌图文</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">AI 编码</span><span class="marquee__star">✦</span>
+    </div>
+    <div class="marquee__group">
+      <span class="marquee__item">宣传海报</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">广告歌</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">广告视频</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">网站定制</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">系统开发</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">品牌图文</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">AI 编码</span><span class="marquee__star">✦</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 01 能力矩阵 ================= -->
+<section class="section" id="capabilities">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-head__no">01 / PIPELINES</span>
+      <h2 class="sec-head__title">四条生成管线</h2>
+      <p class="sec-head__note">一条需求进来，四条管线并行开工 —— 这是 OPC 与传统创意公司最大的不同。</p>
+    </div>
+
+    <div class="caps">
+      <article class="cap reveal">
+        <span class="cap__no">P-01</span>
+        <div class="cap__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/>
+          </svg>
+        </div>
+        <h3>图文生成</h3>
+        <p>品牌海报、营销长图文、社媒素材，多风格多尺寸批量产出，保持品牌视觉一致性。</p>
+        <div class="cap__tags">
+          <span class="chip">海报</span><span class="chip">Banner</span><span class="chip">推文配图</span>
+        </div>
+      </article>
+
+      <article class="cap reveal">
+        <span class="cap__no">P-02</span>
+        <div class="cap__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M3 12h2M8 12h2M13 12h2M18 12h2"/><path d="M5 8v8M10 5v14M15 9v6M20 7v10"/>
+          </svg>
+        </div>
+        <h3>音频创作</h3>
+        <p>广告歌、品牌配音、音效设计，AI 作曲出 Demo，专业音乐人精修成片。</p>
+        <div class="cap__tags">
+          <span class="chip">广告歌</span><span class="chip">配音</span><span class="chip">音效</span>
+        </div>
+      </article>
+
+      <article class="cap reveal">
+        <span class="cap__no">P-03</span>
+        <div class="cap__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="1"/><path d="m10 9 5 3-5 3z"/>
+          </svg>
+        </div>
+        <h3>视频制作</h3>
+        <p>广告视频、产品演示、信息流短片，从脚本、分镜到成片渲染一条龙完成。</p>
+        <div class="cap__tags">
+          <span class="chip">TVC</span><span class="chip">短视频</span><span class="chip">产品演示</span>
+        </div>
+      </article>
+
+      <article class="cap reveal">
+        <span class="cap__no">P-04</span>
+        <div class="cap__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m8 6-6 6 6 6M16 6l6 6-6 6M13 4l-2 16"/>
+          </svg>
+        </div>
+        <h3>智能编码</h3>
+        <p>官网、营销系统、小程序，AI 生成代码 + 资深工程师验收，快而稳。</p>
+        <div class="cap__tags">
+          <span class="chip">网站</span><span class="chip">系统</span><span class="chip">小程序</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 产品服务 ================= -->
+<section class="section" id="products" style="padding-top: 0;">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-head__no">02 / PRODUCTS</span>
+      <h2 class="sec-head__title">五条产品线，按需下单</h2>
+      <p class="sec-head__note">明码标价，标准交付。像执行指令一样采购创意，不必再为排期发愁。</p>
+    </div>
+
+    <div class="products">
+      <article class="product reveal">
+        <div class="product__top">
+          <div class="product__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M9 21V9"/>
+            </svg>
+          </div>
+          <div class="product__price"><b>¥499 起</b><span>每套 / 48H 交付</span></div>
+        </div>
+        <h3>宣传海报</h3>
+        <p>活动、产品、节日营销海报，一次需求三版提案，选中再精修到满意。</p>
+        <ul class="product__list">
+          <li>3 版风格提案</li>
+          <li>主流尺寸全套源文件</li>
+          <li>可商用字体与素材授权</li>
+        </ul>
+      </article>
+
+      <article class="product reveal">
+        <div class="product__top">
+          <div class="product__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+            </svg>
+          </div>
+          <div class="product__price"><b>¥2,999 起</b><span>每首 / 5 天交付</span></div>
+        </div>
+        <h3>广告歌</h3>
+        <p>品牌主题曲、广告配乐、魔性 jingle，AI 作曲先行，真人录制收尾。</p>
+        <ul class="product__list">
+          <li>AI Demo × 3 首选曲</li>
+          <li>真人演唱 / 纯音乐版本</li>
+          <li>版权完全归属甲方</li>
+        </ul>
+      </article>
+
+      <article class="product reveal">
+        <div class="product__top">
+          <div class="product__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="20" height="12" rx="1"/><path d="M2 10h20M7 6v12M17 6v12"/>
+            </svg>
+          </div>
+          <div class="product__price"><b>¥5,999 起</b><span>每支 / 7 天交付</span></div>
+        </div>
+        <h3>广告视频</h3>
+        <p>15/30/60 秒规格成片，脚本、分镜、配音、渲染全流程包办。</p>
+        <ul class="product__list">
+          <li>脚本 + 分镜脚本确认</li>
+          <li>AI 混剪 / 实拍合成两种工艺</li>
+          <li>横竖屏双版本输出</li>
+        </ul>
+      </article>
+
+      <article class="product product--wide reveal">
+        <div class="product__top">
+          <div class="product__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 8.5h20M5.5 6.5h.01M8 6.5h.01"/>
+            </svg>
+          </div>
+          <div class="product__price"><b>¥19,999 起</b><span>每站 / 3 周上线</span></div>
+        </div>
+        <h3>网站定制</h3>
+        <p>企业官网、活动落地页、H5 —— 设计到上线一站完成，SEO 友好，速度拉满。</p>
+        <ul class="product__list">
+          <li>响应式设计（桌面 / 移动 / 平板）</li>
+          <li>SEO 结构与性能优化</li>
+          <li>1 年免费维护与迭代</li>
+        </ul>
+      </article>
+
+      <article class="product product--wide reveal">
+        <div class="product__top">
+          <div class="product__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M17.5 14v7M14 17.5h7"/>
+            </svg>
+          </div>
+          <div class="product__price"><b>方案计价</b><span>需求评估后报价</span></div>
+        </div>
+        <h3>系统开发</h3>
+        <p>营销系统、管理后台、小程序 —— AI 加速开发，工程规范不打折，支持私有化部署。</p>
+        <ul class="product__list">
+          <li>免费需求评估与原型</li>
+          <li>私有化 / 云端灵活部署</li>
+          <li>全生命周期技术支持</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 生成流程 ================= -->
+<section class="section" id="workflow" style="padding-top: 0;">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-head__no">03 / WORKFLOW</span>
+      <h2 class="sec-head__title">四步交付，全程透明</h2>
+      <p class="sec-head__note">AI 提速，人类把关。你随时知道项目编译到了哪一步。</p>
+    </div>
+
+    <div class="flow">
+      <div class="step reveal">
+        <div class="step__no grad-text">01</div>
+        <h3>简报 <small>Brief · 10 min</small></h3>
+        <p>说清目标、风格与预算，产品顾问帮你把需求翻译成生成指令。</p>
+      </div>
+      <div class="step reveal">
+        <div class="step__no grad-text">02</div>
+        <h3>生成 <small>Generate · 24h</small></h3>
+        <p>AI 多方案并行产出初稿，提案直达你的邮箱，附修改建议入口。</p>
+      </div>
+      <div class="step reveal">
+        <div class="step__no grad-text">03</div>
+        <h3>精修 <small>Refine</small></h3>
+        <p>创意总监与工程师人工把关，两轮免费修改，细节打磨到位。</p>
+      </div>
+      <div class="step reveal">
+        <div class="step__no grad-text">04</div>
+        <h3>交付 <small>Deliver · 48h 起</small></h3>
+        <p>源文件、版权文件、部署上线，一次打包交付，附使用说明。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 关于 / 信任 ================= -->
+<section class="section" id="about" style="padding-top: 0;">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-head__no">04 / ABOUT</span>
+      <h2 class="sec-head__title">为每个品牌部署一台生成引擎</h2>
+    </div>
+
+    <p class="trust__lead reveal">
+      OPC 相信：好创意不该被预算和排期卡住。
+      我们用 <mark>AIGC 生成管线</mark> 把创意生产的成本降到十分之一、速度提到十倍，
+      让中小企业也拥有一支「全年无休的创意部」。
+    </p>
+
+    <div class="clients reveal" aria-label="部分服务客户">
+      <div class="client">云顶咖啡<small>COFFEE</small></div>
+      <div class="client">长风出行<small>MOBILITY</small></div>
+      <div class="client">白鹭书店<small>BOOKS</small></div>
+      <div class="client">NovaFit<small>FITNESS</small></div>
+      <div class="client">青野农场<small>FARM</small></div>
+      <div class="client">PixelMart<small>RETAIL</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta section" id="contact" style="padding-bottom: var(--section-gap);">
+  <div class="container">
+    <div class="cta__panel reveal">
+      <h2>让想象力，<br>即刻开始编译。</h2>
+      <div>
+        <div class="cta__actions">
+          <a class="btn btn--dark" href="mailto:hello@opc.studio">预约免费方案</a>
+          <a class="btn btn--dark" href="tel:400-000-1234" style="background: transparent; color: #07080D; border: 1.5px solid rgba(7,8,13,.5);">400-000-1234</a>
+        </div>
+        <p class="cta__contact">
+          <span>hello@opc.studio</span>
+          <span>周一至周五 9:00 – 18:00</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= 页脚 ================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="footer__wordmark grad-text">OPC</div>
+        <p>AIGC 生成引擎 · 图文 / 音频 / 视频 / 代码四条管线，把想象力编译成作品。</p>
+      </div>
+      <div>
+        <h4>产品服务</h4>
+        <ul class="footer__links">
+          <li><a href="#products">宣传海报</a></li>
+          <li><a href="#products">广告歌</a></li>
+          <li><a href="#products">广告视频</a></li>
+          <li><a href="#products">网站定制</a></li>
+          <li><a href="#products">系统开发</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>公司</h4>
+        <ul class="footer__links">
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#workflow">生成流程</a></li>
+          <li><a href="#capabilities">技术能力</a></li>
+          <li><a href="#">加入我们</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul class="footer__links">
+          <li><a href="mailto:hello@opc.studio">hello@opc.studio</a></li>
+          <li><a href="tel:400-000-1234">400-000-1234</a></li>
+          <li><a href="#">上海市 · AI 创意园 3 号楼</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 OPC 科技 · AIGC Engine</span>
+      <span>沪ICP备00000000号 · 设计稿演示（客户与数据为示意）</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 终端演示数据 ---------- */
+  var scenes = [
+    {
+      prompt: 'generate poster --brand "云顶咖啡" --style warm --count 3',
+      states: [
+        { name: '海报 A · 复古插画风', done: true },
+        { name: '海报 B · 极简大字风', done: true },
+        { name: '海报 C · 实拍合成风', done: false }
+      ]
+    },
+    {
+      prompt: 'generate jingle --duration 15s --mood upbeat --hook "醒着，dream"',
+      states: [
+        { name: 'Demo 1 · City Pop', done: true },
+        { name: 'Demo 2 · 清新民谣', done: true },
+        { name: 'Demo 3 · 电子律动', done: false }
+      ]
+    },
+    {
+      prompt: 'generate ad-video --copy product.md --ratio 9:16 --hook-first 3s',
+      states: [
+        { name: '分镜脚本 v1', done: true },
+        { name: 'AI 混剪成片 · 竖版', done: true },
+        { name: '配音音轨 · 双语', done: false }
+      ]
+    },
+    {
+      prompt: 'generate landing-page --stack react --form collect --deploy tonight',
+      states: [
+        { name: '页面框架 · 12 组件', done: true },
+        { name: '表单 + 校验逻辑', done: true },
+        { name: '构建部署 · CDN', done: false }
+      ]
+    }
+  ];
+
+  var typedEl = document.getElementById('typed');
+  var statesEl = document.getElementById('states');
+  var sceneIdx = 0;
+  var timers = [];
+
+  function clearTimers() {
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+
+  function renderStates(scene) {
+    statesEl.innerHTML = '';
+    scene.states.forEach(function (s, i) {
+      var pill = document.createElement('span');
+      pill.className = 'state-pill';
+      var dot = document.createElement('span');
+      dot.className = 'state-pill__dot ' + (s.done ? 'state-pill__dot--done' : 'state-pill__dot--run');
+      pill.appendChild(dot);
+      pill.appendChild(document.createTextNode(s.done ? s.name + ' ✓' : s.name + ' · 生成中'));
+      statesEl.appendChild(pill);
+      timers.push(setTimeout(function () { pill.classList.add('show'); }, 420 + i * 360));
+    });
+  }
+
+  function playScene() {
+    var scene = scenes[sceneIdx];
+    if (reduceMotion) {
+      typedEl.textContent = scene.prompt;
+      renderStates(scene);
+      sceneIdx = (sceneIdx + 1) % scenes.length;
+      setTimeout(playScene, 6000);
+      return;
+    }
+    var text = scene.prompt;
+    var i = 0;
+    typedEl.textContent = '';
+    (function type() {
+      if (i <= text.length) {
+        typedEl.textContent = text.slice(0, i);
+        i += 1;
+        timers.push(setTimeout(type, 30));
+      } else {
+        renderStates(scene);
+        timers.push(setTimeout(function () {
+          sceneIdx = (sceneIdx + 1) % scenes.length;
+          playScene();
+        }, 4000));
+      }
+    })();
+  }
+
+  playScene();
+
+  /* ---------- 卡片鼠标追踪光晕 ---------- */
+  document.querySelectorAll('.cap').forEach(function (card) {
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* ---------- 滚动显现 ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- 移动端菜单 ---------- */
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('nav');
+  toggle.addEventListener('click', function () {
+    var open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+    toggle.setAttribute('aria-label', open ? '打开菜单' : '关闭菜单');
+    nav.style.display = open ? '' : 'block';
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.classList.contains('nav__link') && window.innerWidth <= 860) {
+      toggle.setAttribute('aria-expanded', 'false');
+      nav.style.display = '';
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
