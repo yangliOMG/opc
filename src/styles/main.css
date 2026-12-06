@@ -499,6 +499,7 @@ ul { list-style: none; }
   border-radius: 12px; background: #05060A; border: 1px solid var(--line-soft);
 }
 .case-media video, .case-media img { inline-size: 100%; block-size: 100%; object-fit: contain; }
+.case-media iframe { display: block; inline-size: 100%; block-size: 100%; border: 0; }
 .case-play, .case-web-preview {
   position: absolute; inset: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.7rem;

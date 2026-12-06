@@ -2,7 +2,19 @@
   "name": "opc-aigc-portal",
   "version": "1.0.0",
   "private": true,
+  "description": "Vue 3 + Vite 单页门户首页，风格为 Dark Futurism（深空实验室）。",
+  "homepage": "https://github.com/yangliOMG/opc#readme",
+  "bugs": {
+    "url": "https://github.com/yangliOMG/opc/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yangliOMG/opc.git"
+  },
+  "license": "ISC",
+  "author": "",
   "type": "module",
+  "main": "vite.config.js",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

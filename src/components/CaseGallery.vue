@@ -36,25 +36,37 @@ function closeImage() {
     <article v-for="item in cases" :key="item.id" class="case-card">
       <div class="case-media">
         <template v-if="item.type === 'video'">
-          <video
-            :src="item.src"
-            preload="metadata"
-            playsinline
-            controls
-            @play="onPlay(item.id)"
-            @pause="onPause(item.id)"
-            @ended="onPause(item.id)"
-          ></video>
-          <button
-            v-if="!playing[item.id]"
-            class="case-play"
-            type="button"
-            :aria-label="`播放：${item.title}`"
-            @click="startVideo"
-          >
-            <AppIcon name="video" :size="28" />
-            <span>点击播放</span>
-          </button>
+          <iframe
+            v-if="item.embedSrc"
+            class="case-embed"
+            :src="item.embedSrc"
+            :title="item.title"
+            loading="lazy"
+            allow="autoplay; fullscreen; encrypted-media"
+            allowfullscreen
+            scrolling="no"
+          ></iframe>
+          <template v-else>
+            <video
+              :src="item.src"
+              preload="metadata"
+              playsinline
+              controls
+              @play="onPlay(item.id)"
+              @pause="onPause(item.id)"
+              @ended="onPause(item.id)"
+            ></video>
+            <button
+              v-if="!playing[item.id]"
+              class="case-play"
+              type="button"
+              :aria-label="`播放：${item.title}`"
+              @click="startVideo"
+            >
+              <AppIcon name="video" :size="28" />
+              <span>点击播放</span>
+            </button>
+          </template>
         </template>
 
         <img
