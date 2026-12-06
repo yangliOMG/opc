@@ -150,7 +150,8 @@ export const cases = [
     category: '交互式教学网页',
     audience: '教师',
     desc: '面向六年级数学的分数除法交互网页，通过可操作的图示拆解算理，教师可用于课堂演示，也适合学生课后自主练习。',
-    src: `${import.meta.env.BASE_URL}case/fraction-division-offline.html`
+    src: `${import.meta.env.BASE_URL}case/fraction-division-offline.html`,
+    scriptSrc: `${import.meta.env.BASE_URL}case/fraction-division-script.md`
   },
   {
     id: 'ring-poster',

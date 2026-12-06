@@ -516,6 +516,22 @@ ul { list-style: none; }
 .case-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .case-info h3 { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; line-height: 1.35; }
 .case-info p { font-size: 0.875rem; color: var(--text-60); }
+.case-script-btn {
+  justify-self: start;
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.5rem 0.9rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--text); font: inherit; font-size: 0.8125rem;
+  cursor: pointer; transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
+}
+.case-script-btn:hover { border-color: rgba(77, 232, 255, .5); color: var(--cyan); background: var(--surface-2); }
+.case-script-panel { inline-size: min(100%, 900px); }
+.case-script-body {
+  flex: 1; min-block-size: 0; margin: 0; padding: 1.25rem 1.5rem; overflow: auto;
+  white-space: pre-wrap; word-break: break-word; line-height: 1.8;
+  font-family: 'Space Grotesk', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 0.8125rem; color: var(--text); background: #05060A;
+}
+.case-script-state { flex: 1; display: grid; place-items: center; color: var(--text-60); font-size: 0.875rem; }
 .case-modal {
   position: fixed; inset: 0; z-index: 200;
   display: grid; place-items: center; padding: clamp(1rem, 4vw, 3rem);
